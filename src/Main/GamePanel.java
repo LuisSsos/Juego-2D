@@ -1,6 +1,7 @@
 package Main;
 
 import entity.Player;
+import tile.TileManager;
 
 import javax.swing.*;
 import java.awt.*;
@@ -12,22 +13,20 @@ public class GamePanel extends JPanel implements Runnable{
     final int scale  = 3;
 
     public final int tileSize = originalTileSize * scale; // 48x48
-    final int MaxScreenCol = 16;
-    final int MaxScreenRow = 12;
-    final int ScreenWidth =tileSize * MaxScreenCol; //768 pixeles
-    final int ScreenHeight = tileSize * MaxScreenRow; // 576 pixeles
+    public final int MaxScreenCol = 16;
+    public final int MaxScreenRow = 12;
+    public final int ScreenWidth =tileSize * MaxScreenCol; //768 pixeles
+    public final int ScreenHeight = tileSize * MaxScreenRow; // 576 pixeles
 
     //FPS
     int FPS = 60;
 
+    TileManager tileM = new TileManager(this);
     KeyHandler keyH = new KeyHandler();
     Thread gameThread;
     Player player = new Player(this,keyH);
 
-    //posicion default del jugador
-    int playerX = 100;
-    int playerY = 100;
-    int playerSpeed = 4;
+
 
     public GamePanel() {
         this.setPreferredSize(new Dimension(ScreenWidth, ScreenHeight));
@@ -81,6 +80,8 @@ public class GamePanel extends JPanel implements Runnable{
         super.paintComponent(g);
 
         Graphics2D g2 = (Graphics2D)g;
+
+        tileM.draw(g2);
 
         player.draw(g2);
 
